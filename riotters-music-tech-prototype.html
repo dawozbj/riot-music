@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riotters — Design partner for music software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --ink: #0a0a0a;
+  --ink-60: rgba(10, 10, 10, 0.6);
+  --ink-40: rgba(10, 10, 10, 0.4);
+  --ink-20: rgba(10, 10, 10, 0.12);
+  --ink-08: rgba(10, 10, 10, 0.06);
+  --display: 'Bricolage Grotesque', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --max: 1280px;
+  --gutter: clamp(20px, 4vw, 64px);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* NAV */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ink-08);
+}
+.nav-logo { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
+.nav-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-60); text-transform: uppercase; letter-spacing: 0.08em; }
+.nav-cta { font-family: var(--mono); font-size: 12px; color: var(--ink); text-decoration: none; padding: 10px 18px; border: 1px solid var(--ink); border-radius: 100px; transition: background 0.2s, color 0.2s; }
+.nav-cta:hover { background: var(--ink); color: var(--bg); }
+
+/* HERO — split layout */
+.hero {
+  min-height: 100vh;
+  padding: 120px var(--gutter) 80px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.hero-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: center;
+}
+
+@media (max-width: 980px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 56px; }
+}
+
+.hero-text { position: relative; }
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-60);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeUp 0.8s ease-out;
+}
+.hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--ink); }
+
+.hero-h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(40px, 5.4vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin-bottom: 28px;
+  animation: fadeUp 1s ease-out 0.1s backwards;
+}
+.hero-h1 .accent { font-style: italic; font-weight: 400; }
+
+.hero-subline {
+  font-family: var(--display);
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-60);
+  max-width: 520px;
+  margin-bottom: 40px;
+  animation: fadeUp 1s ease-out 0.3s backwards;
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  animation: fadeUp 1s ease-out 0.5s backwards;
+}
+
+.btn-primary {
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 18px 30px;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.2s, background 0.2s;
+}
+.btn-primary:hover { transform: translateY(-1px); background: #1a1a1a; }
+.btn-primary .arrow {
+  width: 14px; height: 14px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.btn-primary:hover .arrow { transform: rotate(45deg) translate(2px, -2px); }
+
+/* Hero reel placeholder */
+.hero-reel {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--ink);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  animation: fadeUp 1.2s ease-out 0.4s backwards;
+}
+
+@media (max-width: 980px) {
+  .hero-reel { aspect-ratio: 16/9; }
+}
+
+.hero-reel canvas { position: absolute; inset: 0; pointer-events: none; }
+
+.hero-reel-overlay {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.reel-play {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s, background 0.25s;
+}
+.hero-reel:hover .reel-play { transform: scale(1.08); background: rgba(255,255,255,0.18); }
+.reel-play::after {
+  content: '';
+  width: 0; height: 0;
+  border-left: 14px solid var(--bg);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  margin-left: 4px;
+}
+
+.hero-reel-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.hero-reel-meta {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.reel-mute {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.2s, border-color 0.2s;
+  padding: 0;
+}
+.reel-mute:hover { background: rgba(0,0,0,0.85); border-color: rgba(255,255,255,0.5); }
+.reel-mute svg { width: 16px; height: 16px; color: rgba(255,255,255,0.9); display: block; }
+.reel-mute .icon-unmute { display: none; }
+.reel-mute.unmuted .icon-mute { display: none; }
+.reel-mute.unmuted .icon-unmute { display: block; }
+
+/* Section base */
+section { padding: clamp(80px, 12vh, 140px) var(--gutter); }
+.container { max-width: var(--max); margin: 0 auto; }
+
+.section-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-40);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-meta::before { content: ''; width: 8px; height: 8px; background: var(--ink); border-radius: 50%; }
+
+.section-h2 {
+  font-family: var(--display);
+  font-size: clamp(34px, 4.8vw, 60px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  max-width: 900px;
+  margin-bottom: 28px;
+}
+.section-h2 .accent { font-style: italic; font-weight: 400; }
+
+.section-lede {
+  font-family: var(--display);
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.5;
+  color: var(--ink-60);
+  max-width: 600px;
+  margin-bottom: 56px;
+}
+
+/* WORK */
+.work { border-bottom: 1px solid var(--ink-20); }
+
+.work-featured {
+  margin-bottom: 56px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+.work-featured:hover { transform: translateY(-2px); }
+
+.featured-visual {
+  width: 100%;
+  aspect-ratio: 16/8;
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.featured-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 50%, rgba(255,255,255,0.08), transparent 50%),
+    radial-gradient(circle at 70% 50%, rgba(255,255,255,0.06), transparent 50%);
+}
+
+.featured-visual-label {
+  position: relative;
+  font-family: var(--mono);
+  color: rgba(255,255,255,0.4);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.featured-tag {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(255,255,255,0.8);
+  background: rgba(255,255,255,0.1);
+  padding: 6px 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 100px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.work-card-meta {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (max-width: 880px) {
+  .work-card-meta { grid-template-columns: 1fr; gap: 16px; }
+  .work-card-arrow { display: none; }
+}
+
+.work-card-name { font-family: var(--display); font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.work-card-desc { font-family: var(--display); font-size: 15px; color: var(--ink-60); line-height: 1.5; }
+.work-card-label { font-family: var(--mono); font-size: 11px; color: var(--ink-40); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+.work-card-value { font-family: var(--display); font-size: 14px; line-height: 1.5; }
+.work-card-arrow {
+  width: 40px; height: 40px;
+  border: 1px solid var(--ink-20);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+.work-featured:hover .work-card-arrow { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.work-card-arrow svg { width: 14px; height: 14px; }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  background: transparent;
+  border-top: 1px solid var(--ink-20);
+  border-left: 1px solid var(--ink-20);
+}
+.work-card:first-child { grid-column: span 2; }
+.work-card:first-child .work-card-visual { aspect-ratio: 16/9; }
+
+@media (max-width: 1000px) {
+  .work-grid { grid-template-columns: repeat(2, 1fr); }
+  .work-card:first-child { grid-column: span 2; }
+}
+@media (max-width: 640px) {
+  .work-grid { grid-template-columns: 1fr; }
+  .work-card:first-child { grid-column: span 1; }
+  .work-card:first-child .work-card-visual { aspect-ratio: 4/3; }
+}
+
+.work-card {
+  background: var(--bg);
+  padding: 32px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--ink-20);
+  border-bottom: 1px solid var(--ink-20);
+}
+.work-card:hover { background: #fafafa; }
+
+.work-card-visual {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: var(--ink);
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.work-card-visual.alt-1 { background: linear-gradient(135deg, #1a1a1a, #2a2a2a); }
+.work-card-visual.alt-2 { background: linear-gradient(180deg, #0a0a0a, #1f1f1f); }
+.work-card-visual.alt-3 { background: linear-gradient(45deg, #151515, #252525); }
+.work-card-visual.concept { background: #f4f4f4; border: 1px dashed var(--ink-20); color: var(--ink-40); }
+
+.work-card-visual-label { font-family: var(--mono); color: rgba(255,255,255,0.4); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+.work-card-visual.concept .work-card-visual-label { color: var(--ink-40); }
+
+.work-card-tag {
+  position: absolute;
+  top: 12px; left: 12px;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: rgba(255,255,255,0.7);
+  background: rgba(0,0,0,0.4);
+  padding: 4px 8px;
+  border-radius: 100px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.work-card-tag.concept-tag { background: rgba(0,0,0,0.05); color: var(--ink-60); }
+
+.work-card-title { font-family: var(--display); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 6px; }
+.work-card-sub { font-family: var(--display); font-size: 14px; color: var(--ink-60); line-height: 1.5; margin-bottom: 16px; flex: 1; }
+.work-card-foot { font-family: var(--mono); font-size: 10px; color: var(--ink-40); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* TESTIMONIALS BAND */
+.testimonials {
+  background: var(--ink);
+  color: var(--bg);
+  padding: clamp(60px, 8vh, 96px) var(--gutter);
+}
+.testimonials .container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+@media (max-width: 880px) { .testimonials .container { grid-template-columns: 1fr; gap: 40px; } }
+
+.testimonial { display: flex; flex-direction: column; }
+.testimonial-mark { font-family: var(--display); font-size: 56px; line-height: 0.6; margin-bottom: 16px; opacity: 0.4; }
+.testimonial-quote { font-family: var(--display); font-size: 17px; line-height: 1.5; margin-bottom: 24px; font-weight: 400; flex: 1; }
+.testimonial-attribution { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 16px; }
+.testimonial-name { font-family: var(--display); font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+.testimonial-role { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* WHY US */
+.why-us { border-bottom: 1px solid var(--ink-20); padding-top: clamp(56px, 8vh, 88px); padding-bottom: clamp(56px, 8vh, 88px); }
+
+.why-us-h2 {
+  font-size: clamp(28px, 3.6vw, 44px);
+  max-width: 800px;
+  margin-bottom: 24px;
+}
+
+.why-us-bridge {
+  font-family: var(--display);
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.5;
+  color: var(--ink-60);
+  max-width: 640px;
+  margin-bottom: 48px;
+}
+
+.why-us-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 72px);
+  padding-top: 40px;
+  border-top: 1px solid var(--ink-20);
+}
+@media (max-width: 880px) { .why-us-grid { grid-template-columns: 1fr; gap: 28px; padding-top: 32px; } }
+
+.why-col-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-40);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+}
+
+.why-col-title {
+  font-family: var(--display);
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  line-height: 1.15;
+}
+
+.why-col-body {
+  font-family: var(--display);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-60);
+}
+.why-col-body p { margin-bottom: 10px; }
+.why-col-body p:last-child { margin-bottom: 0; }
+.why-col-body strong { color: var(--ink); font-weight: 500; }
+
+/* CAPABILITIES */
+.capabilities { border-bottom: 1px solid var(--ink-20); }
+
+.cap-list { display: flex; flex-direction: column; }
+
+.cap-item {
+  display: grid;
+  grid-template-columns: 60px 240px 1fr;
+  gap: 48px;
+  padding: 40px 0;
+  border-top: 1px solid var(--ink-20);
+  align-items: start;
+}
+.cap-item:last-child { border-bottom: 1px solid var(--ink-20); }
+@media (max-width: 880px) {
+  .cap-item { grid-template-columns: 40px 1fr; gap: 24px; }
+  .cap-name { grid-column: 2; }
+  .cap-desc { grid-column: 1 / -1; }
+}
+
+.cap-num { font-family: var(--mono); font-size: 11px; color: var(--ink-40); letter-spacing: 0.1em; padding-top: 6px; }
+.cap-name { font-family: var(--display); font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; letter-spacing: -0.02em; }
+.cap-desc { font-family: var(--display); font-size: 16px; line-height: 1.55; color: var(--ink-60); max-width: 560px; }
+
+/* Featured Lunacy quote (inside Work featured card) */
+.featured-quote {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ink-20);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: start;
+}
+@media (max-width: 700px) {
+  .featured-quote { grid-template-columns: 1fr; gap: 12px; }
+}
+.featured-quote-text {
+  font-family: var(--display);
+  font-size: 16px;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--ink);
+  max-width: 720px;
+}
+.featured-quote-attr {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-40);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding-top: 4px;
+  white-space: nowrap;
+}
+
+/* TESTIMONIALS CAROUSEL */
+.testimonials-carousel {
+  padding: clamp(80px, 12vh, 140px) var(--gutter);
+  background: #fafafa;
+  border-top: 1px solid var(--ink-20);
+  border-bottom: 1px solid var(--ink-20);
+  overflow: hidden;
+}
+.testimonials-carousel .container { max-width: var(--max); }
+
+.tc-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 56px;
+}
+
+.tc-nav { display: flex; gap: 8px; }
+.tc-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-20);
+  background: var(--bg);
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ink);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.tc-arrow:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tc-arrow:disabled { opacity: 0.3; cursor: not-allowed; }
+.tc-arrow:disabled:hover { background: var(--bg); color: var(--ink); border-color: var(--ink-20); }
+
+.tc-track {
+  display: flex;
+  gap: 32px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  margin-bottom: 40px;
+}
+
+.tc-slide {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 1000px;
+}
+
+.tc-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-40);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding: 10px 16px;
+  border: 1px solid var(--ink-20);
+  background: var(--bg);
+  margin-bottom: 32px;
+}
+.tc-logo::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: var(--ink-20);
+  border-radius: 2px;
+}
+
+.tc-text {
+  font-family: var(--display);
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 32px;
+}
+
+.tc-attr {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-40);
+}
+
+.tc-url {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-60);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink-20);
+  padding-bottom: 2px;
+  letter-spacing: 0.08em;
+}
+.tc-url:hover { color: var(--ink); border-color: var(--ink); }
+
+.tc-dots {
+  display: flex;
+  gap: 8px;
+}
+.tc-dot {
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  border: none;
+  background: var(--ink-20);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s;
+}
+.tc-dot:hover { background: var(--ink-40); }
+.tc-dot.active { background: var(--ink); }
+
+@media (max-width: 640px) {
+  .tc-header { flex-direction: column; align-items: flex-start; gap: 32px; }
+}
+
+/* CTA SPLIT — hosts + Calendly mock */
+.cta-split {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+  text-align: left;
+}
+@media (max-width: 980px) { .cta-split { grid-template-columns: 1fr; gap: 48px; } }
+
+.cta { text-align: left; padding-top: clamp(80px, 12vh, 140px); padding-bottom: clamp(80px, 12vh, 140px); }
+.cta-h2 { margin: 0 0 24px; max-width: 580px; }
+.cta-lede { margin: 0 0 16px; }
+.cta-side-text { margin: 0 0 32px; text-align: left; }
+
+.cta-hosts {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  background: #fafafa;
+  border: 1px solid var(--ink-20);
+  margin-bottom: 28px;
+  max-width: 520px;
+}
+
+.cta-hosts-avatars { display: flex; flex-shrink: 0; }
+
+.cta-host-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.5);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.cta-host-avatar + .cta-host-avatar { margin-left: -14px; }
+
+.cta-hosts-info { flex: 1; min-width: 0; }
+.cta-hosts-title { font-family: var(--display); font-size: 15px; font-weight: 500; margin-bottom: 3px; line-height: 1.3; }
+.cta-hosts-sub { font-family: var(--mono); font-size: 10px; color: var(--ink-60); text-transform: uppercase; letter-spacing: 0.1em; }
+
+.cta-email-link { font-family: var(--mono); font-size: 12px; color: var(--ink-60); text-decoration: none; padding: 6px 0; border-bottom: 1px solid var(--ink-20); }
+.cta-email-link:hover { color: var(--ink); border-color: var(--ink); }
+
+/* Calendly mock */
+.calendly-mock {
+  background: var(--bg);
+  border: 1px solid var(--ink-20);
+  padding: 28px;
+}
+
+.calendly-mock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ink-08);
+}
+.calendly-mock-title { font-family: var(--display); font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; }
+.calendly-mock-sub { font-family: var(--mono); font-size: 10px; color: var(--ink-60); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+.calendly-mock-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-40); text-transform: uppercase; letter-spacing: 0.1em; padding: 6px 12px; border: 1px solid var(--ink-20); border-radius: 100px; flex-shrink: 0; }
+
+.calendly-month {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.calendly-month-label { font-family: var(--display); font-size: 14px; font-weight: 500; }
+.calendly-month-nav { display: flex; gap: 4px; }
+.calendly-month-nav button {
+  width: 28px; height: 28px;
+  border: 1px solid var(--ink-20);
+  background: var(--bg);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--ink-60);
+}
+.calendly-month-nav button:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 20px;
+}
+
+.calendar-header-cell {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--ink-40);
+  text-align: center;
+  padding: 6px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  color: var(--ink);
+}
+.calendar-day:hover { background: var(--ink-08); }
+.calendar-day.disabled { color: var(--ink-20); cursor: default; }
+.calendar-day.disabled:hover { background: transparent; }
+.calendar-day.other-month { color: var(--ink-20); }
+.calendar-day.selected { background: var(--ink); color: var(--bg); }
+.calendar-day.selected:hover { background: var(--ink); }
+.calendar-day.available { font-weight: 500; }
+
+.calendar-times {
+  padding-top: 16px;
+  border-top: 1px solid var(--ink-08);
+}
+.calendar-times-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-60);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.calendar-times-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.time-slot {
+  padding: 10px 8px;
+  border: 1px solid var(--ink-20);
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--bg);
+}
+.time-slot:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* PROCESS */
+.process { background: #fafafa; border-bottom: 1px solid var(--ink-20); }
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--ink-20);
+  margin-top: 32px;
+}
+@media (max-width: 980px) { .process-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .process-grid { grid-template-columns: 1fr; } }
+
+.process-step {
+  background: #fafafa;
+  padding: 40px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.process-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-40);
+  letter-spacing: 0.12em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.process-num::before { content: ''; display: block; width: 24px; height: 1px; background: var(--ink); }
+
+.process-title {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.process-body {
+  font-family: var(--display);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-60);
+}
+
+/* CTA */
+.cta { text-align: center; padding: clamp(100px, 16vh, 180px) var(--gutter); }
+
+.cta-h2 {
+  font-family: var(--display);
+  font-size: clamp(38px, 5.6vw, 80px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  max-width: 900px;
+  margin: 0 auto 28px;
+}
+.cta-h2 .accent { font-style: italic; font-weight: 400; }
+
+.cta-lede {
+  font-family: var(--display);
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.5;
+  color: var(--ink-60);
+  max-width: 580px;
+  margin: 0 auto 24px;
+}
+
+.cta-side-text {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-40);
+  max-width: 480px;
+  margin: 0 auto 40px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.cta-row { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.cta-email { font-family: var(--mono); font-size: 13px; color: var(--ink-60); text-decoration: none; padding: 12px 0; border-bottom: 1px solid transparent; transition: border-color 0.2s, color 0.2s; }
+.cta-email:hover { color: var(--ink); border-color: var(--ink); }
+
+/* ABOUT */
+.about { background: #fafafa; border-top: 1px solid var(--ink-20); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+@media (max-width: 880px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } }
+.about-h3 { font-family: var(--display); font-size: clamp(28px, 3.5vw, 44px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; }
+.about-body { font-family: var(--display); font-size: 17px; line-height: 1.55; color: var(--ink-60); margin-bottom: 32px; }
+.about-stats { display: flex; gap: 48px; margin-bottom: 32px; flex-wrap: wrap; }
+.about-stat-num { font-family: var(--display); font-size: 32px; font-weight: 500; letter-spacing: -0.02em; display: block; }
+.about-stat-label { font-family: var(--mono); font-size: 11px; color: var(--ink-40); text-transform: uppercase; letter-spacing: 0.1em; }
+.about-link { font-family: var(--mono); font-size: 13px; color: var(--ink); text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
+
+/* FOOTER */
+.footer { padding: 48px var(--gutter) 32px; border-top: 1px solid var(--ink-20); background: var(--bg); }
+.footer-grid {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--ink-08);
+  margin-bottom: 24px;
+}
+@media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; } }
+.footer-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-40); text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.8; }
+.footer-social { display: flex; gap: 24px; }
+.footer-social a { font-family: var(--mono); font-size: 11px; color: var(--ink); text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; }
+.footer-social a:hover { color: var(--ink-60); }
+.footer-bottom {
+  max-width: var(--max); margin: 0 auto;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  font-family: var(--mono); font-size: 10px; color: var(--ink-40); letter-spacing: 0.08em;
+}
+
+/* DRAWER */
+.drawer-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(10,10,10,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 200;
+  backdrop-filter: blur(4px);
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.drawer {
+  position: fixed; top: 0; right: 0;
+  width: min(640px, 92vw);
+  height: 100vh;
+  background: var(--bg);
+  z-index: 201;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+  padding: 32px;
+}
+.drawer.open { transform: translateX(0); }
+
+.drawer-close {
+  position: sticky; top: 0;
+  margin-left: auto;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-20);
+  background: var(--bg);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  z-index: 2;
+}
+.drawer-close:hover { background: var(--ink); color: var(--bg); }
+
+.drawer-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-40); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px; }
+.drawer-title { font-family: var(--display); font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.05; margin-bottom: 24px; }
+.drawer-visual { width: 100%; aspect-ratio: 4/3; background: var(--ink); margin-bottom: 32px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.4); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; }
+.drawer-section { margin-bottom: 32px; }
+.drawer-section-label { font-family: var(--mono); font-size: 11px; color: var(--ink-40); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+.drawer-section-body { font-family: var(--display); font-size: 16px; line-height: 1.55; }
+.drawer-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.drawer-tag { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; padding: 6px 12px; border: 1px solid var(--ink-20); border-radius: 100px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 100px 20px 60px; }
+  .about-stats { gap: 24px; }
+  .nav-meta { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">Riotters</div>
+  <div class="nav-meta">For music software companies</div>
+  <a href="#cta" class="nav-cta">Book a call</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1 class="hero-h1">
+        Design partner for <span class="accent">music software</span>.
+      </h1>
+      <p class="hero-subline">
+        Plugin UI, brand, motion, web. By designers who actually use the tools you sell.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#cta" class="btn-primary">
+          Book a discovery call
+          <span class="arrow"></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-reel">
+      <canvas id="reelCanvas"></canvas>
+      <div class="hero-reel-overlay">
+        <div class="reel-play"></div>
+        <div class="hero-reel-label">Play the reel</div>
+      </div>
+      <div class="hero-reel-meta">Music tech reel · 2026</div>
+      <button class="reel-mute" id="reelMute" aria-label="Unmute">
+        <svg class="icon-mute" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2.5 6V10H4.5L7.5 12.5V3.5L4.5 6H2.5Z" fill="currentColor"/>
+          <line x1="10.5" y1="6" x2="13.5" y2="10"/>
+          <line x1="13.5" y1="6" x2="10.5" y2="10"/>
+        </svg>
+        <svg class="icon-unmute" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2.5 6V10H4.5L7.5 12.5V3.5L4.5 6H2.5Z" fill="currentColor"/>
+          <path d="M10.5 5.5C11.5 6.5 11.5 9.5 10.5 10.5"/>
+          <path d="M12.5 4C14 5.5 14 10.5 12.5 12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work">
+  <div class="container">
+    <h2 class="section-h2">Music software companies <span class="accent">we've built work for</span>.</h2>
+    <p class="section-lede">Selected music tech work, from product launches to long-term partnerships.</p>
+
+    <div class="work-featured" data-drawer="lunacy">
+      <div class="featured-visual">
+        <span class="featured-tag">Featured · Partner since 2025</span>
+        <span class="featured-visual-label">Lunacy Audio · Visual placeholder</span>
+      </div>
+      <div class="work-card-meta">
+        <div>
+          <div class="work-card-name">Lunacy Audio</div>
+          <div class="work-card-desc">Sample plugins and production tools for producers worldwide.</div>
+        </div>
+        <div>
+          <div class="work-card-label">Scope</div>
+          <div class="work-card-value">Marketing design, plugin UI explorations, ongoing brand support.</div>
+        </div>
+        <div>
+          <div class="work-card-label">Detail</div>
+          <div class="work-card-value">One year and counting. From single newsletters to product launches.</div>
+        </div>
+        <div class="work-card-arrow">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-grid">
+      <div class="work-card" data-drawer="knock">
+        <div class="work-card-visual alt-1">
+          <span class="work-card-tag">Coming soon</span>
+          <span class="work-card-visual-label">Knock · Placeholder</span>
+        </div>
+        <div class="work-card-title">Knock Audio</div>
+        <div class="work-card-sub">Sample packs and production tools by Grammy-nominated producer DECAP.</div>
+        <div class="work-card-foot">Brand · Marketing · Web</div>
+      </div>
+
+      <div class="work-card" data-drawer="rtt01">
+        <div class="work-card-visual alt-1">
+          <span class="work-card-tag">Client work</span>
+          <span class="work-card-visual-label">RTT-01 · Placeholder</span>
+        </div>
+        <div class="work-card-title">RTT-01</div>
+        <div class="work-card-sub">Hardware instrument meets digital. From physical product to digital presence.</div>
+        <div class="work-card-foot">Brand · Product · 3D · Motion</div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-visual alt-2">
+          <span class="work-card-tag">Client work</span>
+          <span class="work-card-visual-label">Project · Placeholder</span>
+        </div>
+        <div class="work-card-title">[Project name]</div>
+        <div class="work-card-sub">Plugin interface design and brand support for an audio software company.</div>
+        <div class="work-card-foot">Plugin UI · Brand</div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-visual alt-3">
+          <span class="work-card-tag">Client work</span>
+          <span class="work-card-visual-label">Project · Placeholder</span>
+        </div>
+        <div class="work-card-title">[Project name]</div>
+        <div class="work-card-sub">Brand system and marketing design for a music software launch.</div>
+        <div class="work-card-foot">Brand · Marketing</div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-visual alt-1">
+          <span class="work-card-tag">Client work</span>
+          <span class="work-card-visual-label">Project · Placeholder</span>
+        </div>
+        <div class="work-card-title">[Project name]</div>
+        <div class="work-card-sub">Product video and motion assets for a plugin launch campaign.</div>
+        <div class="work-card-foot">Motion · Video</div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-visual alt-2">
+          <span class="work-card-tag">Client work</span>
+          <span class="work-card-visual-label">Project · Placeholder</span>
+        </div>
+        <div class="work-card-title">[Project name]</div>
+        <div class="work-card-sub">Web design and build for a hardware instrument launch.</div>
+        <div class="work-card-foot">Web · 3D · Motion</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS CAROUSEL -->
+<section class="testimonials-carousel">
+  <div class="container">
+    <div class="tc-header">
+      <div class="tc-nav">
+        <button class="tc-arrow" id="tcPrev" aria-label="Previous">‹</button>
+        <button class="tc-arrow" id="tcNext" aria-label="Next">›</button>
+      </div>
+    </div>
+
+    <div class="tc-track" id="tcTrack">
+      <div class="tc-slide">
+        <div class="tc-logo">Lunacy · Logo</div>
+        <p class="tc-text">"The Riotters team are rockstars! Together we've built such a creative and productive workflow, and their designers have a real knack for pushing our brand's aesthetic forward."</p>
+        <div class="tc-attr">— Casey Kolb · CEO & Founder, Lunacy</div>
+        <a href="https://lunacy.audio" class="tc-url" target="_blank" rel="noopener">lunacy.audio →</a>
+      </div>
+      <div class="tc-slide">
+        <div class="tc-logo">Knock Audio · Logo</div>
+        <p class="tc-text">"It was really great working with Riotters. They took my vision and executed it to a reality that looks really clean and it pops. Our new design language represents the brand well, and I would highly recommend them!"</p>
+        <div class="tc-attr">— DECAP · Founder, Knock Audio</div>
+        <a href="https://knockaudio.com" class="tc-url" target="_blank" rel="noopener">knockaudio.com →</a>
+      </div>
+      <div class="tc-slide">
+        <div class="tc-logo">MasterWriter · Logo</div>
+        <p class="tc-text">"Working with Dawid and Riotters was a real pleasure. He brought a fresh design that we were very pleased with, was easy to work with, very responsive and truly cared about giving us something unique. I would highly recommend them."</p>
+        <div class="tc-attr">— Matthew DeVorzon · Vice President, MasterWriter Inc</div>
+        <a href="https://masterwriter.com" class="tc-url" target="_blank" rel="noopener">masterwriter.com →</a>
+      </div>
+      <div class="tc-slide">
+        <div class="tc-logo">Smooth Loop · Logo</div>
+        <p class="tc-text">"Their eye for detail and understanding of our branding direction was unparalleled. That's why we chose them, and their work delivered was more impressive than our expectations!"</p>
+        <div class="tc-attr">— John Burcham · Founder, Smooth Loop</div>
+      </div>
+      <div class="tc-slide">
+        <div class="tc-logo">FxSound · Logo</div>
+        <p class="tc-text">"Their design expertise is the best part of working with them."</p>
+        <div class="tc-attr">— James Titchener · CEO, FxSound</div>
+        <a href="https://fxsound.com" class="tc-url" target="_blank" rel="noopener">fxsound.com →</a>
+      </div>
+      <div class="tc-slide">
+        <div class="tc-logo">Music App · Logo</div>
+        <p class="tc-text">"They know our needs and combine that with their incredible eye for design."</p>
+        <div class="tc-attr">— Sam Miller · Founder & CEO, Music App</div>
+      </div>
+    </div>
+
+    <div class="tc-dots" id="tcDots">
+      <button class="tc-dot active" data-i="0" aria-label="Slide 1"></button>
+      <button class="tc-dot" data-i="1" aria-label="Slide 2"></button>
+      <button class="tc-dot" data-i="2" aria-label="Slide 3"></button>
+      <button class="tc-dot" data-i="3" aria-label="Slide 4"></button>
+      <button class="tc-dot" data-i="4" aria-label="Slide 5"></button>
+      <button class="tc-dot" data-i="5" aria-label="Slide 6"></button>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us">
+  <div class="container">
+    <h2 class="section-h2 why-us-h2">If AI-generated music sounds generic, <span class="accent">why would AI-generated design be different?</span></h2>
+    <p class="why-us-bridge">Two things AI doesn't have. We have both.</p>
+
+    <div class="why-us-grid">
+      <div class="why-col">
+        <div class="why-col-title">Experience.</div>
+        <div class="why-col-body">
+          <p>Musicians on the team. An ex-Apple designer with hardware background. Plus years of music software projects.</p>
+        </div>
+      </div>
+      <div class="why-col">
+        <div class="why-col-title">Taste.</div>
+        <div class="why-col-body">
+          <p>AI is built to average. We're built to differ. That's what taste is, and it's not something you can generate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="capabilities">
+  <div class="container">
+    <h2 class="section-h2">Five capabilities. <span class="accent">Built for music software.</span></h2>
+    <p class="section-lede">Most projects use two or three. Some use all five. The right mix depends on your product.</p>
+
+    <div class="cap-list">
+      <div class="cap-item">
+        <div class="cap-num">01</div>
+        <div class="cap-name">Plugin, DAW & Audio Software UI</div>
+        <div class="cap-desc">Interfaces for plugins, DAWs, mobile apps, and web platforms. Built for dense controls, dark themes, and real-time responsiveness.</div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-num">02</div>
+        <div class="cap-name">Brand Systems</div>
+        <div class="cap-desc">Visual identity that scales across plugin UI, marketing, social, product pages, and packaging. Distinct enough that your audience recognizes you anywhere.</div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-num">03</div>
+        <div class="cap-name">Product Video & Motion</div>
+        <div class="cap-desc">Product demos, plugin walkthroughs, launch trailers, UI animations. Movement that communicates what static screenshots can't.</div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-num">04</div>
+        <div class="cap-name">Hardware Visualization & 3D</div>
+        <div class="cap-desc">Product renders, 3D plugin elements, animation. For marketing, web, and launch content that doesn't look like everyone else's.</div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-num">05</div>
+        <div class="cap-name">Web Design & Build</div>
+        <div class="cap-desc">Landing pages, product sites, and web platforms. Designed and shipped by the same team, in Webflow or custom code.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="container">
+    <h2 class="section-h2">Four things that <span class="accent">stay the same</span>, regardless of scope.</h2>
+    <p class="section-lede">Whether you're booking a single asset or a long-term partnership, the way we work doesn't change.</p>
+
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="process-num">Step 01</div>
+        <div class="process-title">We start by listening.</div>
+        <p class="process-body">Every engagement begins with understanding your product, your goals, and your constraints. Sometimes a single call. Sometimes a workshop.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">Step 02</div>
+        <div class="process-title">You see work before it's finished.</div>
+        <p class="process-body">We share progress regularly, not in one big reveal at the end. First concepts, rough storyboards, half-designed pages, most of it on Slack so feedback reaches the team directly.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">Step 03</div>
+        <div class="process-title">We hand off, fully documented.</div>
+        <p class="process-body">Every project ships with organized assets, source files, and a short brief on how to use them. So your team can keep scaling without us.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">Step 04</div>
+        <div class="process-title">We don't disappear after launch.</div>
+        <p class="process-body">Once live, we're still around for fixes, iterations, and follow-up work. Most clients come back for the next thing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="container">
+    <div class="cta-split">
+      <div class="cta-left">
+        <h2 class="cta-h2">Want to see <span class="accent">if we're a fit?</span></h2>
+        <p class="cta-lede">A 30-minute call. We learn about your product, you learn how we work. No pitch deck, no pressure.</p>
+        <p class="cta-side-text">Most of our partnerships started with a single small project. Don't worry about scope yet.</p>
+
+        <div class="cta-hosts">
+          <div class="cta-hosts-avatars">
+            <div class="cta-host-avatar" title="Dawid Legierski">DL</div>
+            <div class="cta-host-avatar" title="Olga Podziemska">OP</div>
+          </div>
+          <div class="cta-hosts-info">
+            <div class="cta-hosts-title">Dawid or Olga will be on the call.</div>
+            <div class="cta-hosts-sub">CEO · Head of Delivery</div>
+          </div>
+        </div>
+
+        <a href="mailto:contact@riotters.com" class="cta-email-link">Prefer email? contact@riotters.com</a>
+      </div>
+
+      <div class="cta-right">
+        <div class="calendly-mock">
+          <div class="calendly-mock-header">
+            <div>
+              <div class="calendly-mock-title">Discovery call with Riotters</div>
+              <div class="calendly-mock-sub">Pick a time that works</div>
+            </div>
+            <div class="calendly-mock-meta">30 min</div>
+          </div>
+
+          <div class="calendly-month">
+            <div class="calendly-month-label">May 2026</div>
+            <div class="calendly-month-nav">
+              <button aria-label="Previous">‹</button>
+              <button aria-label="Next">›</button>
+            </div>
+          </div>
+
+          <div class="calendar-grid">
+            <div class="calendar-header-cell">M</div>
+            <div class="calendar-header-cell">T</div>
+            <div class="calendar-header-cell">W</div>
+            <div class="calendar-header-cell">T</div>
+            <div class="calendar-header-cell">F</div>
+            <div class="calendar-header-cell">S</div>
+            <div class="calendar-header-cell">S</div>
+
+            <div class="calendar-day other-month">27</div>
+            <div class="calendar-day other-month">28</div>
+            <div class="calendar-day other-month">29</div>
+            <div class="calendar-day other-month">30</div>
+            <div class="calendar-day disabled">1</div>
+            <div class="calendar-day disabled">2</div>
+            <div class="calendar-day disabled">3</div>
+
+            <div class="calendar-day disabled">4</div>
+            <div class="calendar-day disabled">5</div>
+            <div class="calendar-day disabled">6</div>
+            <div class="calendar-day disabled">7</div>
+            <div class="calendar-day disabled">8</div>
+            <div class="calendar-day disabled">9</div>
+            <div class="calendar-day disabled">10</div>
+
+            <div class="calendar-day disabled">11</div>
+            <div class="calendar-day available">12</div>
+            <div class="calendar-day available">13</div>
+            <div class="calendar-day selected">14</div>
+            <div class="calendar-day available">15</div>
+            <div class="calendar-day disabled">16</div>
+            <div class="calendar-day disabled">17</div>
+
+            <div class="calendar-day available">18</div>
+            <div class="calendar-day available">19</div>
+            <div class="calendar-day available">20</div>
+            <div class="calendar-day available">21</div>
+            <div class="calendar-day available">22</div>
+            <div class="calendar-day disabled">23</div>
+            <div class="calendar-day disabled">24</div>
+
+            <div class="calendar-day available">25</div>
+            <div class="calendar-day available">26</div>
+            <div class="calendar-day available">27</div>
+            <div class="calendar-day available">28</div>
+            <div class="calendar-day available">29</div>
+            <div class="calendar-day disabled">30</div>
+            <div class="calendar-day disabled">31</div>
+          </div>
+
+          <div class="calendar-times">
+            <div class="calendar-times-label">Thursday, May 14 — Central European Time</div>
+            <div class="calendar-times-grid">
+              <div class="time-slot">9:00 AM</div>
+              <div class="time-slot">11:00 AM</div>
+              <div class="time-slot">2:00 PM</div>
+              <div class="time-slot">4:00 PM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT RIOTTERS -->
+<section class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <h3 class="about-h3">This is one slice of Riotters.</h3>
+      </div>
+      <div>
+        <p class="about-body">
+          Music software is one part of what we do. The full studio works with SaaS companies, scale-ups, and product-led organizations across the US, UK, and EU.
+        </p>
+        <div class="about-stats">
+          <div>
+            <span class="about-stat-num">10+</span>
+            <span class="about-stat-label">Music tech projects</span>
+          </div>
+          <div>
+            <span class="about-stat-num">29</span>
+            <span class="about-stat-label">Clutch reviews</span>
+          </div>
+          <div>
+            <span class="about-stat-num">4.9</span>
+            <span class="about-stat-label">Out of 5</span>
+          </div>
+          <div>
+            <span class="about-stat-num">5+</span>
+            <span class="about-stat-label">Years longest partnership</span>
+          </div>
+        </div>
+        <a href="https://riotters.com" class="about-link">Visit the full studio →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-meta">
+      Riotters sp. z o.o. · Szczecin, Poland<br>
+      contact@riotters.com · NIP/VAT-UE: PL8522656985
+    </div>
+    <div class="footer-social">
+      <a href="#">LinkedIn</a>
+      <a href="#">Clutch</a>
+      <a href="#">Dribbble</a>
+      <a href="#">Behance</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Riotters. All rights reserved.</div>
+    <div>Privacy Policy · Cookies Policy</div>
+  </div>
+</footer>
+
+<!-- DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<div class="drawer" id="drawer">
+  <button class="drawer-close" id="drawerClose">×</button>
+  <div id="drawerContent"></div>
+</div>
+
+<script>
+// Reel canvas — subtle audio waveform inside reel placeholder
+(function() {
+  const canvas = document.getElementById('reelCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, dpr;
+
+  function resize() {
+    dpr = window.devicePixelRatio || 1;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    w = rect.width;
+    h = rect.height;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(dpr, dpr);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const NUM = 80;
+  const bars = [];
+  for (let i = 0; i < NUM; i++) {
+    bars.push({
+      base: 0.2 + Math.random() * 0.4,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.4 + Math.random() * 0.6,
+    });
+  }
+
+  let t = 0;
+  function frame() {
+    t += 0.018;
+    ctx.clearRect(0, 0, w, h);
+
+    const cy = h / 2;
+    const barW = w / NUM;
+    for (let i = 0; i < NUM; i++) {
+      const b = bars[i];
+      const wave1 = Math.sin(t * b.speed + b.phase + i * 0.15) * 0.5 + 0.5;
+      const wave2 = Math.sin(t * 0.3 + i * 0.08) * 0.3 + 0.7;
+      const amp = b.base * wave1 * wave2 * h * 0.45;
+      const x = i * barW + barW / 2;
+
+      ctx.fillStyle = `rgba(255,255,255,${0.06 + wave1 * 0.06})`;
+      ctx.fillRect(x - 1, cy - amp, 2, amp * 2);
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+// Reel mute/unmute toggle
+(function() {
+  const btn = document.getElementById('reelMute');
+  if (!btn) return;
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    btn.classList.toggle('unmuted');
+    btn.setAttribute('aria-label', btn.classList.contains('unmuted') ? 'Mute' : 'Unmute');
+  });
+})();
+
+// Testimonials carousel
+(function() {
+  const track = document.getElementById('tcTrack');
+  const dots = document.querySelectorAll('.tc-dot');
+  const prev = document.getElementById('tcPrev');
+  const next = document.getElementById('tcNext');
+  if (!track) return;
+  let index = 0;
+  const total = dots.length;
+
+  function go(i) {
+    index = Math.max(0, Math.min(total - 1, i));
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach((d, di) => d.classList.toggle('active', di === index));
+    if (prev) prev.disabled = index === 0;
+    if (next) next.disabled = index === total - 1;
+  }
+
+  dots.forEach((d, di) => d.addEventListener('click', () => go(di)));
+  if (prev) prev.addEventListener('click', () => go(index - 1));
+  if (next) next.addEventListener('click', () => go(index + 1));
+  go(0);
+})();
+
+// Drawer
+(function() {
+  const drawer = document.getElementById('drawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const close = document.getElementById('drawerClose');
+  const content = document.getElementById('drawerContent');
+
+  const data = {
+    lunacy: {
+      meta: '01 / Featured client · Partner since 2025',
+      title: 'Lunacy Audio',
+      visual: 'Lunacy · Visual placeholder',
+      desc: 'Lunacy Audio makes sample-based instruments and creative production tools used by producers worldwide. We started small, with a single newsletter design, and grew into a recurring partnership covering brand consistency, plugin UI explorations, and marketing materials across launches.',
+      scope: 'Marketing design, plugin UI explorations, ongoing brand support, product launch assets, social and email design.',
+      tags: ['Brand', 'Marketing design', 'Plugin UI', 'Web', 'Motion'],
+      detail: 'One year and counting. Most engagements run monthly with new deliverables every week.'
+    },
+    knock: {
+      meta: '02 / Client work',
+      title: 'Knock Audio',
+      visual: 'Knock · Visual placeholder',
+      desc: 'Knock Audio creates sample packs and production tools for hip-hop and electronic producers, founded by Grammy-nominated producer DECAP. We supported them across brand and marketing materials.',
+      scope: 'Brand consistency, marketing design, web design.',
+      tags: ['Brand', 'Marketing design', 'Web'],
+      detail: 'Founded by DECAP. Producer-focused tools and content.'
+    },
+    masterwriter: {
+      meta: '03 / Client work',
+      title: 'MasterWriter',
+      visual: 'MasterWriter · Visual placeholder',
+      desc: 'MasterWriter is songwriter\'s software used by Grammy-winning artists and music supervisors. We worked on product design and brand materials to bring the platform to a contemporary visual standard.',
+      scope: 'Product design, brand refresh, marketing.',
+      tags: ['Product Design', 'Brand', 'Marketing'],
+      detail: 'Trusted by Grammy-winning songwriters.'
+    },
+    fxsound: {
+      meta: '04 / Client work',
+      title: 'FXSound',
+      visual: 'FXSound · Visual placeholder',
+      desc: 'FXSound is audio enhancement software for Windows, used by millions worldwide. We supported them with app UI design, marketing assets, and web work to modernize their consumer-facing presence.',
+      scope: 'App UI design, web, marketing assets.',
+      tags: ['App UI', 'Web', 'Marketing'],
+      detail: 'Millions of users worldwide.'
+    },
+    rtt01: {
+      meta: '05 / Client work',
+      title: 'RTT-01',
+      visual: 'RTT-01 · Visual placeholder',
+      desc: 'RTT-01 is a hardware music instrument where physical product meets digital experience. We took it from raw idea to brand, 3D product visualization, motion launch content, and digital presence.',
+      scope: 'Brand, product design, 3D, motion, web.',
+      tags: ['Brand', 'Product Design', '3D', 'Motion', 'Web'],
+      detail: 'From physical product to digital presence.'
+    },
+    'concept-1': {
+      meta: '06 / Exploration',
+      title: 'Retro Music Player',
+      visual: 'Retro Music Player · Concept',
+      desc: 'A concept exploration in skeuomorphic interface design for music apps with analog-era feel. Posted to Dribbble as part of our ongoing visual research.',
+      scope: 'Concept · UI exploration.',
+      tags: ['Product Design', 'UI', 'Concept'],
+      detail: 'Posted to Dribbble. Not a client project.'
+    },
+    'concept-2': {
+      meta: '07 / Exploration',
+      title: 'Plugin UI Studies',
+      visual: 'Plugin UI Studies · Concept',
+      desc: 'A series of plugin UI explorations covering delay, reverb, and modulation interfaces. Conceptual work focused on visual hierarchy in dense audio control panels.',
+      scope: 'Concept · Plugin UI · 3D elements.',
+      tags: ['Plugin UI', '3D', 'Concept'],
+      detail: 'Series of explorations. Not a client project.'
+    }
+  };
+
+  function openDrawer(key) {
+    const d = data[key];
+    if (!d) return;
+    content.innerHTML = `
+      <div class="drawer-meta">${d.meta}</div>
+      <h3 class="drawer-title">${d.title}</h3>
+      <div class="drawer-visual">${d.visual}</div>
+      <div class="drawer-section">
+        <div class="drawer-section-label">Project</div>
+        <div class="drawer-section-body">${d.desc}</div>
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-section-label">Scope</div>
+        <div class="drawer-section-body">${d.scope}</div>
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-section-label">Detail</div>
+        <div class="drawer-section-body">${d.detail}</div>
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-section-label">Capabilities</div>
+        <div class="drawer-tags">${d.tags.map(t => `<span class="drawer-tag">${t}</span>`).join('')}</div>
+      </div>
+    `;
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-drawer]').forEach(el => {
+    el.addEventListener('click', () => openDrawer(el.dataset.drawer));
+  });
+  close.addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+})();
+</script>
+</body>
+</html>
